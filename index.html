@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,body{
+            background-color: #000;
+            font-family: sans-serif;
+        }
+        .container{
+            margin: auto;
+            padding: 50px;
+        }
+        .heading{
+            font-size: 36px;
+            font-weight: 300;
+            color: whitesmoke;
+            margin-bottom: 28px;
+        }
+        .sub-heading{
+            font-size: 15px;
+            color: whitesmoke;
+            margin: 10px 0px;
+        }
+        .btn{
+            outline: none;
+            border: none;
+            width: 115px;
+            text-align: center;
+            background: whitesmoke;
+            color: #000;
+            padding: 8px;
+            cursor: pointer;
+        }
+        .clear{
+            background-color: transparent;
+            border: 1px solid whitesmoke;
+            color: whitesmoke;
+            display: none; /* hidden initially */
+        }
+        
+        .action{
+            margin-top: 28px;
+            display: flex;
+            gap: 20px;
+        }
+        hr{
+            width: 200px;
+        }
+        #count{
+            color: white;
+            font-weight: 600;
+        }
+        .error{
+            font-size: 15px;
+            color: rgb(194, 6, 6);
+            margin: 10px 0px;
+            display: none; /* hidden initially */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="heading">Counter Using HTML</h2>
+        <p class="sub-heading">Your Current Count is : <span id="count">0</span></p>
+        <hr>
+        <p class="error">Error : Cannot go below 0</p>
+
+        <div class="action">
+            <button class="btn" id="decrement">Decrement</button>
+            <button class="btn" id="increment">Increment</button>
+            <button class="btn clear" id="clear">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        const increment = document.querySelector("#increment");
+        const decrement = document.querySelector("#decrement");
+        const clear = document.querySelector("#clear");
+        const count = document.querySelector("#count");
+        const error = document.querySelector(".error");
+
+        let counter = 0;
+
+        // Update UI
+        function updateCount() {
+            count.innerHTML = counter;
+
+            // Show/Hide error
+            if (counter < 0) {
+                error.style.display = "block";
+            } else {
+                error.style.display = "none";
+            }
+
+            // Show/Hide clear button
+            if (counter > 0) {
+                clear.style.display = "block";
+            } else {
+                clear.style.display = "none";
+            }
+        }
+
+        increment.addEventListener("click", () => {
+            counter++;
+            updateCount();
+        });
+
+        decrement.addEventListener("click", () => {
+            if (counter > 0) {
+                counter--;
+                updateCount();
+            } else {
+                error.style.display = "block";
+            }
+        });
+
+        clear.addEventListener("click", () => {
+            counter = 0;
+            updateCount();
+        });
+
+        // initialize
+        updateCount();
+    </script>
+</body>
+</html>
